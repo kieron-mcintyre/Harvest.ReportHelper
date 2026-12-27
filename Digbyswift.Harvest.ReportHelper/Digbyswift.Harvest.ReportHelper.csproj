@@ -10,7 +10,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="EPPlus" Version="8.7.1" />
+    <PackageReference Include="EPPlus" Version="5.8.14" />
   </ItemGroup>
 
 </Project>

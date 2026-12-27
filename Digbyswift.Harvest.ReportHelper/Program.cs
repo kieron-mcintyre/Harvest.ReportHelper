@@ -8,7 +8,7 @@ namespace Harvest.ReportHelper
 {
     public sealed class Program
     {
-        public static async Task Main(string[] args)
+        public static async Task<int> Main(string[] args)
         {
             try
             {
@@ -54,11 +54,24 @@ namespace Harvest.ReportHelper
                     
                 } while ((Console.ReadLine()?.ToUpper() ?? "Y") != "N");
 
+                return 0;
+            }
+            catch (LicenseException)
+            {
+                await Console.Error.WriteLineAsync("Set the EPPlusLicenseContext environment variable to match your license. See the README for setup instructions.");
             }
             catch (Exception ex)
             {
                 await Console.Error.WriteLineAsync((ex.InnerException ?? ex).Message);
             }
+
+            if (!Console.IsInputRedirected)
+            {
+                await Console.Error.WriteLineAsync("Press Enter to close.");
+                Console.ReadLine();
+            }
+
+            return 1;
         }
     }
 }

@@ -47,11 +47,6 @@ public partial class Runner
     
     private FileInfo? _currentFileInfo;
 
-    public Runner()
-    {
-        ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
-    }
-    
     public static async Task<int> GetOptionAsync()
     {
         await Console.Out.WriteLineAsync("");
@@ -165,7 +160,7 @@ public partial class Runner
                 }
             }
         }
-        catch (Exception ex)
+        catch (Exception ex) when (ex is not LicenseException)
         {
             await Console.Out.WriteLineAsync(ex.Message);
             Console.ReadLine();
