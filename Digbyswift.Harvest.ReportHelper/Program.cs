@@ -26,17 +26,26 @@ namespace Harvest.ReportHelper
                     
                         switch (option)
                         {
+                            // Check for issues
                             case 1:
                                 await runner.RunCheckAsync();
                                 break;
-                        
+
+                            // Clean
                             case 2:
                                 await runner.RunCleanAsync();
                                 break;
                         
+                            // Clean & Split
                             case 3:
                                 await runner.RunCleanAsync(deleteClientColumn: false, allowPrefix: false);
-                                await runner.RunSplitAsync();
+                                
+                                var clientNames = await runner.FindClientNamesAsync();
+                                foreach (var clientName in clientNames)
+                                {
+                                    await runner.SplitForClientAsync(clientName);
+                                }
+
                                 break;
                         }
                     }
